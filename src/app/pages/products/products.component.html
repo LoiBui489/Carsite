@@ -1,0 +1,50 @@
+@if (carData()) {
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-5">
+        <div class="position-relative" style="height: 300px;">
+          <img [ngSrc]="carData()!.image" fill class="img-fluid rounded" style="object-fit: contain" alt="{{carData()!.name}}" priority>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <h3>{{carData()!.name}}</h3>
+        <p><strong>Color:</strong> {{carData()!.color}}</p>
+        <p><strong>Price:</strong> {{carData()!.price}}</p>
+        <p><strong>Series:</strong> {{carData()!.model.series}}</p>
+        <p><strong>Model Year:</strong> {{carData()!.model.modelYear}}</p>
+
+        <h5>Types</h5>
+        @for (t of carData()!.model.types; track t) {
+          <p>{{t.name}}</p>
+        }
+
+        <h5>Convenient</h5>
+        @for (mc of carData()!.model.convenient; track mc) {
+          <p>{{mc.convenient.name}} - {{mc.convenient.provider}} (Amount: {{mc.amount}})</p>
+        }
+
+        @if (carData()!.convenient.length > 0) {
+          <h5>Additional Convenient</h5>
+          @for (c of carData()!.convenient; track c) {
+            <p>{{c.convenient.name}} - {{c.convenient.provider}} (Amount: {{c.amount}})</p>
+          }
+        }
+        <a [routerLink]="['/products']" class="btn btn-secondary mt-3">Back to List</a>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="d-flex justify-content-lg-start justify-content-evenly align-items-center gap-2 flex-wrap container">
+    @for (item of carsList(); track item) {
+      <div class="card w-sm-100" style="width: 18rem;">
+        <img ngSrc="{{item.image}}" class="card-img-top" style="position: relative !important;" alt="{{item.name}} Image" fill priority>
+        <div class="card-body">
+          <h5 class="card-title">{{item.name}} ({{item.color}})</h5>
+          <p class="card-text">{{item.price}}</p>
+          <!--        <button (click)="loadById(item.id)" class="btn btn-primary">More details</button>-->
+          <a [routerLink]="['/products', item.id]" class="btn btn-primary">More details</a>
+        </div>
+      </div>
+    }
+  </div>
+}
